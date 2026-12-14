@@ -1,8 +1,10 @@
-# The 92
+# The 134
 
 [Fly the stadium tour](https://thefamousjc.github.io/the-92/)
 
-Explore 92 football grounds in England and Wales by helicopter or coaster. Select Fly to circle the stadium and depart automatically. Drag to rotate the view, use the arrow keys to change grounds or press Space to pause.
+Explore 134 football clubs across England, Wales and Scotland by helicopter or coaster. The 2026/27 tour includes all 42 SPFL clubs, with Hamilton Academical and Clyde sharing New Douglas Park. Select Fly to circle the stadium and depart automatically. Drag to rotate the view, use the arrow keys to change grounds or press Space to pause. Click the reference map to switch between the entire route and your current leg.
+
+Scottish club and crest references come from the [SPFL](https://spfl.co.uk/). The overview uses the Natural Earth coastline.
 
 The ground models are artistic interpretations. Building heights and flight altitudes are approximate. The directory contains map credits. Club names and badges belong to their respective owners. This is an independent fan project.
 
