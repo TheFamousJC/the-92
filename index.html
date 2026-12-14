@@ -1,0 +1,60 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>The 92 • Helicopter tour</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081623;color:white;font:16px Arial,sans-serif;overflow:hidden;--lime:#d6ff39;--pad:4vw}canvas,#shade{position:fixed;inset:0;width:100%;height:100%}#shade{background:linear-gradient(#03193477,transparent 23%,transparent 50%,#03122088 72%,#030e1cfa);pointer-events:none}
+header,footer{position:fixed;left:var(--pad);right:var(--pad)}header,.row,button,.logo{display:flex;align-items:center;gap:14px}header{top:4vh;justify-content:space-between}.logo{font:italic 1000 31px Arial;letter-spacing:-2px;text-shadow:0 1px 8px #18405966}.logo b{color:var(--lime)}small,.tag{display:block;font: bold 11px Arial;letter-spacing:1.8px;text-transform:uppercase}.logo small{border-left:1px solid #ffffff77;padding-left:15px;line-height:1.5}button,select,input{color:white;background:#091e32db;border:1px solid #ffffff40;border-radius:30px;font:bold 14px Arial;padding:13px 19px;cursor:pointer;justify-content:center}button:hover,button:focus-visible{background:#315064}svg{width:20px;height:20px;fill:currentColor}
+footer{bottom:4vh}#badge{width:clamp(80px,8.4vw,136px);aspect-ratio:1;background:white;border-radius:50%;object-fit:contain;padding:1%;filter:drop-shadow(0 5px 14px #0004)}#info{gap:2vw;text-shadow:0 2px 14px #00122666}.tag{color:var(--lime)}h1{font-size:clamp(32px,4.4vw,86px);letter-spacing:-.055em;margin:5px 0;font-weight:900}#ground{font-size:clamp(15px,1.45vw,26px);line-height:1.4}#ground span{color:#c2d3df}
+#seek{width:100%;padding:0;height:5px;margin:30px 0 22px;appearance:none;background:#ffffff45}#seek::-webkit-slider-thumb{appearance:none;background:var(--lime);width:15px;height:15px;border-radius:50%}#seek::-moz-range-thumb{background:var(--lime)}#play{background:var(--lime);color:#07172a;border:none;height:54px;padding:0 25px;font-size:16px}#voice[aria-pressed=true]{background:var(--lime);color:#082038}#play:hover{background:white}.round{padding:0;width:46px;height:46px}.end{margin-left:auto;text-align:right}#nextName{font-size:18px;margin-top:5px}#map{position:fixed;right:var(--pad);top:16%;width:clamp(115px,10vw,190px);height:auto;filter:drop-shadow(0 3px 9px #1237)}
+dialog{background:#0a1c2c;color:white;width:min(540px,96vw);border-radius:24px;border:1px solid #415161;padding:24px}dialog::backdrop{background:#021322af}h2{margin:0;letter-spacing:-1px}#list{overflow:auto;height:50vh;margin:15px 0}#list button{width:100%;text-align:left;justify-content:start;border:0;border-bottom:1px solid #ffffff20;border-radius:0;padding:10px}#list img{width:40px;height:40px;object-fit:contain;background:white;padding:3px;border-radius:50%}#list span{font-weight:400;color:#b1c9dd;display:block;margin-top:4px}#search{width:100%;min-width:0;cursor:text}select{max-width:48%}p{color:#adc7d9;font-size:13px;line-height:1.5;margin-bottom:0}
+@media(max-width:370px){#controls{gap:3px}#controls button{padding:0 6px;height:38px;font-size:12px}}@media(max-width:740px){.logo small,.end,#full{display:none}.row{gap:7px}#map{width:80px;top:14%}h1{font-size:7vw}#ground{font-size:14px}#badge{width:64px}.tag{font-size:9px;letter-spacing:1px}#play{padding:0 14px;font-size:14px;gap:6px}button,select{padding:11px}.round{width:39px;height:39px}#controls{justify-content:space-between}}
+@media(max-height:520px){#map,.end{display:none}#seek{margin:12px 0}#badge{width:60px}h1{font-size:26px}#play,.round{height:38px}header{top:2vh}}
+</style>
+<canvas id=view></canvas><div id=shade></div>
+<header><div class=logo><svg style="width:48px;height:42px;color:var(--lime)" viewBox="0 0 50 42"><path d="M2 31C15 31 10 5 23 5S34 31 48 31M2 38C18 38 17 13 23 13S30 38 48 38" stroke="currentColor" stroke-width="4" fill="none"/></svg><div>THE <b>92</b></div><small>Helicopter tour<br>2026 / 27</small></div><button id=browse><svg viewBox="0 0 20 20"><path d="M1 3h3v3H1zm6 0h12v3H7zM1 9h3v3H1zm6 0h12v3H7zM1 15h3v3H1zm6 0h12v3H7z"/></svg>All clubs</button></header>
+<style>
+#views{position:fixed;left:var(--pad);top:15%;display:grid;gap:8px;justify-items:start}
+#views button{padding:9px 14px;font-size:13px}
+#views button:hover{background:#315064}
+#views button.active,#angles button.selected{background:var(--lime);color:#07172a}
+#views .row{gap:4px}
+#lapBox{background:#081a2fe6;padding:12px 14px;border:1px solid #ffffff44;border-radius:17px}
+#lapBox small{display:flex;justify-content:space-between;letter-spacing:1.2px;font-size:10px}
+#phase{color:var(--lime)}
+#lap{display:block;width:100%;margin:7px 0;padding:0;accent-color:var(--lime);height:12px}
+#angles button{font-size:11px;padding:6px 10px;border-radius:8px}
+#sight{max-width:245px;text-align:left}
+#sight span{color:var(--lime)}
+#map{top:14%;width:min(11vw,23vh);max-height:35vh}
+@media(max-width:740px){#views{top:11%;gap:5px}#views button{font-size:11px;padding:7px 10px}#angles button{padding:5px 8px}#lapBox{padding:9px}#map{width:21vw;top:12%}.logo{font-size:23px;gap:4px}.logo svg{max-width:33px}#sight{max-width:204px}}
+@media(max-height:570px){#views{top:16%;transform:scale(.79);transform-origin:top left}#lapBox{padding:6px}#views{gap:4px}#lap{margin:2px 0}}
+</style>
+<div id=views>
+<div class=row><button id=heli class=active>Helicopter</button><button id=coaster>Coaster</button></div>
+<div id=lapBox><small>Stadium lap <span id=phase></span></small>
+<input id=lap type=range min=0 max=1 step=.001 value=0 aria-label="Orbit the stadium">
+<div class=row id=angles><button>End 1</button><button>Side 1</button><button>End 2</button><button>Side 2</button></div></div>
+<button id=launch></button></div>
+<style>
+#waypoints{display:grid;gap:4px;justify-items:start;max-width:235px}
+#views #waypoints button{font-size:12px;text-align:left;justify-content:start;padding:7px 11px;max-width:235px}
+#views #launch{color:#d6ff39}
+#views{top:14%}
+#overview{position:fixed;right:var(--pad);top:14%;background:#0b2034df;border:1px solid #ffffff50;border-radius:15px;overflow:hidden;width:min(13vw,23vh,184px);text-align:center}
+#airmap{position:static;display:block;width:100%;height:auto;cursor:zoom-in}
+#overview small{font-size:10px;letter-spacing:.9px;padding:8px 0}
+#alt{color:#d6ff39}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:#0b2034;z-index:10;font-size:20px}
+#views small{font-size:10px}
+#views #angles button{padding:6px 9px;font-size:11px}
+#club{font-size:min(4vw,7vh);max-width:85vw}
+#menu a{color:#bce8ff}
+@media(max-width:740px){#overview{width:25vw;top:11%}#overview small{font-size:8px;letter-spacing:.1px}#views{top:11%}#club{font-size:6vw}#views #waypoints button{font-size:10px;padding:4px 7px;max-width:190px}#views #angles button{font-size:10px;padding:5px}#views #launch{padding:6px 8px}}
+@media(max-height:570px){#views{top:17%;transform:scale(.68)}#overview{width:21vh;top:17%}#overview small{font-size:8px}#waypoints{max-height:76px;overflow:auto}}
+</style>
+<div id=boot>Preparing the flight over England &amp; Wales…</div>
+<div id=overview><small id=mapTitle></small><canvas id=airmap title="Switch between the full route and this leg"></canvas><small id=alt></small></div>
+
+<div style="position:fixed;bottom:3px;right:8px;font-size:10px;color:#c9d4da"><a style="color:inherit" href="https://openfreemap.org/">OpenFreeMap</a> <a style="color:inherit" href="https://openmaptiles.org/">© OpenMapTiles</a> Data from <a style="color:inherit" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div><footer><div class=row id=info><img id=badge alt=""><div><div class=tag id=division></div><h1 id=club></h1><div id=ground></div></div></div>
+<input id=seek type=range min=0 max=92 step=.001 value=0 aria-label="Route progress">
+<div class=row id=controls><button id=play></button><button class=round id=prev aria-label="Previous stop">❮</button><button class=round id=next aria-label="Next stop">❯</button><button id=speed title="Ride speed">1×</button><button id=voice class=round title="Spoken guide" aria-label="Spoken guide" aria-pressed=false><svg viewBox="0 0 24 24"><path d="M2 8h5l6-5v18l-6-5H2Z"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button id=full class=round title="Full screen">⛶</button><div class=end><small>Up next</small><div id=nextName></div></div></div></footer>
+<dialog id=menu><div class=row><h2>Flight directory</h2><button class="end round" id=closeMenu>✕</button></div><br><div class=row><input id=search placeholder="Find a club or ground" type=search><select id=filter aria-label="Division"><option value="">All stops</option></select></div><div id=list></div><p>2026/27 • 92 clubs in England and Wales. Select the map to zoom. Drag to orbit a stadium. Time-compressed direct flights with simplified stadium models and OpenStreetMap buildings with estimated heights in standard mode. AGL is simulated height above the terrain. Club crests via ESPN. Space to play or pause, arrow keys to skip.</p><p>Landscapes include modified <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover Sentinel-2 2021 annual composites</a>. Land cover adapted from <a href="https://doi.org/10.5281/zenodo.7254221">ESA WorldCover 2021 v200</a> © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Elevation adapted from <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles on AWS</a> (14 Dec 2026). Europe terrain data produced using Copernicus data and information funded by the European Union — EU-DEM layers. Global GMTED2010 and SRTM data courtesy of USGS. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain credits</a>. Selected stadium locations from <a href="https://github.com/cpatrey/FootballData/blob/master/other/stadiums-with-GPS-coordinates.csv">FootballData</a>.</p><button id=basicMode>Switch graphics mode</button></dialog>
+<script src="three.js"></script><script src="tour.js"></script></html>
