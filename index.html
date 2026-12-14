@@ -17,12 +17,14 @@ dialog{background:#0a1c2c;color:white;width:min(540px,96vw);border-radius:24px;b
 </style>
 <canvas id=view></canvas><div id=shade></div>
 <style>
+a.studio{text-decoration:none;cursor:pointer}
+a.studio:hover,a.studio:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .studio{display:flex;align-items:center;margin-left:auto;height:46px;padding:0 15px 0 4px;border:1px solid #ffffff40;border-radius:24px;background:#091e32e8;font:bold 16px Arial;letter-spacing:2px;color:white}
 .studio img{width:68px;height:auto;margin-right:-3px}
 @media(max-width:740px){header{gap:6px}.studio{font-size:12px;letter-spacing:1.2px;height:38px;padding:0 10px 0 2px}.studio img{width:54px}.logo{white-space:nowrap}}
 @media(max-width:440px){header #browse{font-size:12px;padding:10px;gap:6px;white-space:nowrap}header{top:min(4vh,22px)}}
 @media(max-width:385px){header .logo svg{display:none}}
-</style><header><div class=logo><svg style="width:48px;height:42px;color:var(--lime)" viewBox="0 0 50 42"><path d="M2 31C15 31 10 5 23 5S34 31 48 31M2 38C18 38 17 13 23 13S30 38 48 38" stroke="currentColor" stroke-width="4" fill="none"/></svg><div>THE <b>134</b></div><small>Helicopter tour<br>2026 / 27</small></div><div class="studio" role="img" aria-label="3Sci Labs"><img alt="" src="media/3sci-labs.png">LABS</div><button id=browse><svg viewBox="0 0 20 20"><path d="M1 3h3v3H1zm6 0h12v3H7zM1 9h3v3H1zm6 0h12v3H7zM1 15h3v3H1zm6 0h12v3H7z"/></svg>All clubs</button></header>
+</style><header><div class=logo><svg style="width:48px;height:42px;color:var(--lime)" viewBox="0 0 50 42"><path d="M2 31C15 31 10 5 23 5S34 31 48 31M2 38C18 38 17 13 23 13S30 38 48 38" stroke="currentColor" stroke-width="4" fill="none"/></svg><div>THE <b>134</b></div><small>Helicopter tour<br>2026 / 27</small></div><a class="studio" href="https://3sci.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit 3Sci Labs (opens in a new tab)" title="Visit 3Sci Labs (opens in a new tab)"><img alt="" src="media/3sci-labs.png">LABS</a><button id=browse><svg viewBox="0 0 20 20"><path d="M1 3h3v3H1zm6 0h12v3H7zM1 9h3v3H1zm6 0h12v3H7zM1 15h3v3H1zm6 0h12v3H7z"/></svg>All clubs</button></header>
 <style>
 #views{position:fixed;left:var(--pad);top:15%;display:grid;gap:8px;justify-items:start}
 #views button{padding:9px 14px;font-size:13px}
