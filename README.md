@@ -2,6 +2,8 @@
 
 [Fly the stadium tour](https://thefamousjc.github.io/the-92/)
 
+Start at Wembley Stadium, then visit the clubs in alphabetical order from Aberdeen to York City. Wembley is a separate national stadium stop, bringing the route to 135 stops. The overview highlights the current flight and marks visited grounds in lime.
+
 Explore 134 football clubs across England, Wales and Scotland by helicopter or coaster. The 2026/27 tour includes all 42 SPFL clubs, with Hamilton Academical and Clyde sharing New Douglas Park. Select Fly to circle the stadium and depart automatically. Drag to rotate the view, use the arrow keys to change grounds or press Space to pause. Click the reference map to switch between the entire route and your current leg.
 
 Scottish club and crest references come from the [SPFL](https://spfl.co.uk/). The overview uses the Natural Earth coastline.
