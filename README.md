@@ -1,10 +1,12 @@
-# The 134
+# The 264 · European Stadium Tour
 
 [Fly the stadium tour](https://thefamousjc.github.io/the-92/)
 
-Start at Wembley Stadium, then visit the clubs in alphabetical order from Aberdeen to York City. Wembley is a separate national stadium stop, bringing the route to 135 stops. The overview highlights the current flight and marks visited grounds in lime.
+Select a country or [start the full tour at Wembley Stadium](https://thefamousjc.github.io/the-92/?tour=all), followed by 264 clubs in alphabetical order. Wembley is a separate national stadium stop, bringing the route to 265 stops. The overview highlights the current flight and marks visited grounds in lime.
 
-Explore 134 football clubs across England, Wales and Scotland by helicopter or coaster. The 2026/27 tour includes all 42 SPFL clubs, with Hamilton Academical and Clyde sharing New Douglas Park. Select Fly to circle the stadium and depart automatically. Drag to rotate the view, use the arrow keys to change grounds or press Space to pause. Click the reference map to switch between the entire route and your current leg.
+The 2026/27 tour includes the top four English and Scottish divisions, with Welsh clubs grouped under Wales. The seven additional top divisions are Ligue 1, Serie A, La Liga, Bundesliga, Eredivisie, Belgian Pro League and Primeira Liga. Monaco appears in the French league. Select Fly to circle the stadium and depart automatically. Drag to rotate the view, use the arrow keys to change grounds or press Space to pause. Click the reference map to switch between the entire route and your current leg.
+
+European competition and badge data from [ESPN](https://www.espn.com/soccer/), flags from [FlagCDN](https://flagcdn.com/), regional imagery from [NASA GIBS](https://earthdata.nasa.gov/gibs), street and building data from [OpenFreeMap](https://openfreemap.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). See [sources](sources.md) for venue references.
 
 Scottish club and crest references come from the [SPFL](https://spfl.co.uk/). The overview uses the Natural Earth coastline.
 
