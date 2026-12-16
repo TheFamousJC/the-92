@@ -1,6 +1,10 @@
-# The 264 · European Stadium Tour
+# Stadium Tour · 264 clubs across Europe
 
 [Fly the stadium tour](https://thefamousjc.github.io/the-92/)
+
+![Country selection screen with Wembley Stadium and the ten available countries](preview.jpg)
+
+Use **Home** in the top left of either ride to return to the country selector. On smaller screens, look for the house icon.
 
 Select a country or [start the full tour at Wembley Stadium](https://thefamousjc.github.io/the-92/?tour=all), followed by 264 clubs in alphabetical order. Wembley is a separate national stadium stop, bringing the route to 265 stops. The overview highlights the current flight and marks visited grounds in lime.
 
